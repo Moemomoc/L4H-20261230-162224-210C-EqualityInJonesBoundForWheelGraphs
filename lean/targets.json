@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "a4f4a91bc32e30d6ce9bb928b4f75e444dd73fb7bbeb211d2ed05e4e43bc4194",
-      "source": {
-        "revision": "7962a53bdf7fc012b49235feb75e4801a3b1529c",
-        "path": "README.md",
-        "sha256": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79",
-        "authors": [
-          "Ton Kloks",
-          "Chuan-Min Lee",
-          "Jiping Liu"
-        ],
-        "locator": "Open Problem Garden 638, Discussion, wheels",
-        "prior_credit": "The Garden credits the wheel example to Kloks, Lee and Liu. Bonamy and coauthors also identify wheels as equality cases. The packing and feedback conventions follow @pyaf in Open Math Agents."
-      },
       "reading": {
         "en": {
           "statement": "For every wheel $W$ formed by adjoining a hub to all vertices of a simple cycle of length $n\\ge 3$, the maximum number of pairwise vertex-disjoint cycles is $cp(W)=1$ and the minimum number of vertices whose deletion leaves a forest is $cc(W)=2$.",
@@ -37,7 +23,45 @@
           "title": "Jones 猜想在轮图上的等号情形",
           "value": "轮图给出顶点数可以任意大的平面图，在这些图上猜想中的二倍界恰好取等。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest rim is a triangle, making the entire wheel a complete graph on four vertices. Chords of the rim and extra vertices are excluded.",
+        "correspondence": {
+          "conclusion": "The cycle packing number is one and the feedback vertex number is two.",
+          "correspondence": "Every wheel can be labelled in this way by following the rim cyclically. In a wheel every cycle uses the hub or is the rim itself, and each cycle through the hub also meets the rim. Hence the packing number is one. Tightness of the stated bound then means that the feedback vertex number is two.",
+          "definitions": "The vertex none is the hub. The vertices some i form the rim. The adjacency equivalence fixes all edges on the rim. A packing uses vertex-disjoint cycles, and a feedback set leaves an acyclic induced complement.",
+          "hypotheses": "The graph is finite, simple and undirected. The rim is a cycle with no chords. The only other vertex is the hub, joined to each rim vertex. The integer $n$ counts the rim vertices. Deleting vertices keeps the induced graph on the remaining vertices.",
+          "reviewer": "site-review-RcWxyErfxGtB2NqrDg6xMcoSxuS6WrePtESp6xNdgrE",
+          "scope": "Both exact extrema are specified for every possible rim size.",
+          "source_statement": "For every wheel $W$ formed by adjoining a hub to all vertices of a simple cycle of length $n\\ge 3$, the maximum number of pairwise vertex-disjoint cycles is $cp(W)=1$ and the minimum number of vertices whose deletion leaves a forest is $cc(W)=2$."
+        },
+        "dependencies": "Mathlib cycle graphs, finite types, Option, walks, acyclicity of induced complements and extrema of natural numbers.",
+        "domains": "All simple wheels on a cycle of length at least three and one additional vertex.",
+        "evidence": {
+          "audit_sha256": "52e3a6ccf5ff4c7549ebc1baf347393749cb64ff5e52a49e8da1888247d38d69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "123a675128a799043a046ae4da8b9a6ee362100b88023aeecaa09a46c12db340"
+        },
+        "nonvacuity": "For every allowed rim order the cycle graph and a new universal vertex give the specified adjacency relation.",
+        "preparer": "site-publication-7962a53bdf7fc012b49235feb75e4801a3b1529c",
+        "reviewer": "site-review-RcWxyErfxGtB2NqrDg6xMcoSxuS6WrePtESp6xNdgrE",
+        "source_sha256": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79",
+        "target_digest": "a4f4a91bc32e30d6ce9bb928b4f75e444dd73fb7bbeb211d2ed05e4e43bc4194"
+      },
+      "source": {
+        "authors": [
+          "Ton Kloks",
+          "Chuan-Min Lee",
+          "Jiping Liu"
+        ],
+        "locator": "Open Problem Garden 638, Discussion, wheels",
+        "path": "README.md",
+        "prior_credit": "The Garden credits the wheel example to Kloks, Lee and Liu. Bonamy and coauthors also identify wheels as equality cases. The packing and feedback conventions follow @pyaf in Open Math Agents.",
+        "revision": "7962a53bdf7fc012b49235feb75e4801a3b1529c",
+        "sha256": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79"
+      },
+      "state": "ready",
+      "target_digest": "a4f4a91bc32e30d6ce9bb928b4f75e444dd73fb7bbeb211d2ed05e4e43bc4194"
     }
   }
 }
