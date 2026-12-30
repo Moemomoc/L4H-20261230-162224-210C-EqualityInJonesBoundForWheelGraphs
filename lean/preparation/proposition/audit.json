@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At rim length three the wheel is the complete graph on four vertices, with packing one and deletion minimum two.",
+      "clause": "order",
+      "conclusion": "The equality conclusion must hold for every rim length and every labelling satisfying the adjacency conditions.",
+      "definitions": "Option of Fin n consists of one hub and exactly n rim vertices, so there are no additional unmentioned vertices.",
+      "dependencies": "The checked Mathlib cycleGraph definition has cyclic adjacency on Fin n and is a genuine simple rim cycle for n at least three.",
+      "hypotheses": "The lower bound three excludes degenerate one- or two-vertex rims that are not simple cycles.",
+      "nonvacuity": "For each permitted n, adjoining a universal new hub to cycleGraph n constructs a graph satisfying the hypotheses.",
+      "quantifiers": "Every natural rim length at least three and every graph with the prescribed labelled wheel adjacency are universally quantified.",
+      "scope_and_credit": "This is the full wheel family identified as tight in the Garden discussion and reiterated on Bonamy page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a triangular rim the hub plus any rim edge forms a triangle, including when one other rim vertex is removed.",
+      "clause": "hub",
+      "conclusion": "The universal spoke condition fixes the hub as a neighbour of every rim vertex, exactly as required for a wheel.",
+      "definitions": "The vertex none is distinct from all some i, and simple-graph symmetry gives the reverse adjacency automatically.",
+      "dependencies": "The Option constructors, adjacency symmetry and simple-graph irreflexivity provide the needed distinction and edge conventions.",
+      "hypotheses": "Every spoke is present, while irreflexivity rules out a loop at the hub; no extra hub vertices exist.",
+      "nonvacuity": "A graph formed by adding the new universal vertex to the rim satisfies this condition for every admissible n.",
+      "quantifiers": "For every rim index i, the vertex none must be adjacent to some i in the selected graph.",
+      "scope_and_credit": "The hub is part of the ordinary wheel example credited to Kloks, Lee and Liu, not a new generalized wheel construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n three the rim is complete on three vertices. For n four its two diagonals are absent as required.",
+      "clause": "rim",
+      "conclusion": "The resulting graph is exactly a chordless cycle plus one universal hub, rather than an arbitrary graph containing a wheel.",
+      "definitions": "SimpleGraph.cycleGraph n has cyclic-neighbour adjacency; the equivalence excludes all rim chords and missing rim edges.",
+      "dependencies": "The inspected Mathlib cycleGraph adjacency and the Option labels determine the complete simple graph under these hypotheses.",
+      "hypotheses": "The condition is imposed on the rim induced subgraph while the separate hub condition supplies all spokes.",
+      "nonvacuity": "Following a rim cycle cyclically labels any ordinary wheel by Fin n, so the encoding covers every graph described in the prose.",
+      "quantifiers": "For every pair of rim indices the adjacency equivalence holds in both directions, fixing all and only the rim edges.",
+      "scope_and_credit": "The condition preserves the Garden’s ordinary wheel family; adding chords would change the extrema and is correctly excluded.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting only the hub leaves the rim cycle; deleting only a rim vertex leaves a triangle on the hub and a remaining rim edge, also for n three.",
+      "clause": "equality",
+      "conclusion": "The rim witnesses a packing of one, and no two cycles are disjoint. Deleting hub plus one rim vertex leaves a path.",
+      "definitions": "A rim-only cycle must be the full rim; every other cycle contains the hub. Thus any two cycles meet in a vertex.",
+      "dependencies": "The extrema use the same finite support packing and acyclic induced-complement definitions as the original conjecture.",
+      "hypotheses": "The spoke and rim hypotheses are both needed: they provide triangles after a rim deletion and the rim after hub deletion.",
+      "nonvacuity": "These arguments show deletion number two and packing number one for every allowed n, giving actual equality rather than a vacuous implication.",
+      "quantifiers": "Both exact extrema are required simultaneously for each universally quantified wheel, with no choice of a preferred rim size.",
+      "scope_and_credit": "This makes the Garden tightness statement explicit; both the source credit and Bonamy’s wheel equality remark are preserved.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "123a675128a799043a046ae4da8b9a6ee362100b88023aeecaa09a46c12db340",
+  "repository": "lean4human/L4H-20261230-162224-210C-EqualityInJonesBoundForWheelGraphs",
+  "reviewer_operation": "site-review-RcWxyErfxGtB2NqrDg6xMcoSxuS6WrePtESp6xNdgrE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover every admissible rim length, exactly one hub with all spokes, exactly the chordless cycle rim, and the two equality values. The whole manuscript and exact Lean were checked against both language versions and the source tightness remark. The argument that all cycles intersect, the two-vertex deletion and the failure of every one-vertex deletion cover the full family, including the complete graph on four vertices. Compilation is not claimed.",
+  "source_digest": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79",
+  "target_id": "proposition"
+}
