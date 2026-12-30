@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "wheels",
+      "id": "order",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n → ∀ G : SimpleGraph (Option (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "wheels",
+      "id": "hub",
+      "lean_fragment": "∀ i, G.Adj none (some i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "wheels",
+      "id": "rim",
+      "lean_fragment": "∀ i j, G.Adj (some i) (some j) ↔ (SimpleGraph.cycleGraph n).Adj i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tight for wheels",
+      "id": "equality",
+      "lean_fragment": "cyclePackingNumber G = 1 ∧ feedbackVertexNumber G = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7962a53bdf7fc012b49235feb75e4801a3b1529c",
+  "reading": {
+    "en": {
+      "contribution": "The wheel family attains the proposed factor of two for arbitrarily large planar graphs.",
+      "credit": "The Garden credits the wheel example to Kloks, Lee and Liu. Bonamy and coauthors also identify wheels as equality cases. The packing and feedback conventions follow @pyaf in Open Math Agents.",
+      "motivation": "A wheel has many cycles that meet at its hub. How does the rim affect the number of vertices needed to break all the cycles?",
+      "statement": "For every wheel $W$ formed by adjoining a hub to all vertices of a simple cycle of length $n\\ge 3$, the maximum number of pairwise vertex-disjoint cycles is $cp(W)=1$ and the minimum number of vertices whose deletion leaves a forest is $cc(W)=2$.",
+      "title": "Equality in Jones’ bound for wheel graphs"
+    },
+    "zh": {
+      "contribution": "轮图给出顶点数可以任意大的平面图，在这些图上猜想中的二倍界恰好取等。",
+      "credit": "原帖将轮图这个例子归于 Kloks、Lee 和 Liu。Bonamy 等人也指出轮图达到等号。圈打包数和反馈顶点数的写法参考了 @pyaf 在 Open Math Agents 提交的题面。",
+      "motivation": "轮图的许多圈都经过中心点。轮缘本身也是一个圈，这对破坏所有圈所需的顶点数有什么影响？",
+      "statement": "设轮图 $W$ 由一个长度为 $n\\ge 3$ 的简单圈加上一个与圈上每个顶点都相邻的中心点构成。则两两顶点不交的圈的最大个数 $cp(W)=1$，使剩余图成为森林所需删除的最少顶点数 $cc(W)=2$。",
+      "title": "Jones 猜想在轮图上的等号情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-162224-210C-EqualityInJonesBoundForWheelGraphs",
+  "review_scope": {
+    "boundary_cases": "The smallest rim is a triangle, making the entire wheel a complete graph on four vertices. Chords of the rim and extra vertices are excluded.",
+    "correspondence": {
+      "conclusion": "The cycle packing number is one and the feedback vertex number is two.",
+      "correspondence": "Every wheel can be labelled in this way by following the rim cyclically. In a wheel every cycle uses the hub or is the rim itself, and each cycle through the hub also meets the rim. Hence the packing number is one. Tightness of the stated bound then means that the feedback vertex number is two.",
+      "definitions": "The vertex none is the hub. The vertices some i form the rim. The adjacency equivalence fixes all edges on the rim. A packing uses vertex-disjoint cycles, and a feedback set leaves an acyclic induced complement.",
+      "hypotheses": "The graph is finite, simple and undirected. The rim is a cycle with no chords. The only other vertex is the hub, joined to each rim vertex. The integer $n$ counts the rim vertices. Deleting vertices keeps the induced graph on the remaining vertices.",
+      "reviewer": "site-review-RcWxyErfxGtB2NqrDg6xMcoSxuS6WrePtESp6xNdgrE",
+      "scope": "Both exact extrema are specified for every possible rim size.",
+      "source_statement": "For every wheel $W$ formed by adjoining a hub to all vertices of a simple cycle of length $n\\ge 3$, the maximum number of pairwise vertex-disjoint cycles is $cp(W)=1$ and the minimum number of vertices whose deletion leaves a forest is $cc(W)=2$."
+    },
+    "dependencies": "Mathlib cycle graphs, finite types, Option, walks, acyclicity of induced complements and extrema of natural numbers.",
+    "domains": "All simple wheels on a cycle of length at least three and one additional vertex.",
+    "nonvacuity": "For every allowed rim order the cycle graph and a new universal vertex give the specified adjacency relation.",
+    "preparer": "site-publication-7962a53bdf7fc012b49235feb75e4801a3b1529c",
+    "reviewer": "site-review-RcWxyErfxGtB2NqrDg6xMcoSxuS6WrePtESp6xNdgrE",
+    "source_sha256": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79",
+    "target_digest": "a4f4a91bc32e30d6ce9bb928b4f75e444dd73fb7bbeb211d2ed05e4e43bc4194"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ton Kloks",
+      "Chuan-Min Lee",
+      "Jiping Liu"
+    ],
+    "locator": "Open Problem Garden 638, Discussion, wheels",
+    "path": "README.md",
+    "prior_credit": "The Garden credits the wheel example to Kloks, Lee and Liu. Bonamy and coauthors also identify wheels as equality cases. The packing and feedback conventions follow @pyaf in Open Math Agents.",
+    "revision": "7962a53bdf7fc012b49235feb75e4801a3b1529c",
+    "sha256": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79"
+  },
+  "source_digest": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79",
+  "sources": {
+    "README.md": {
+      "sha256": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\n\n-- Definitions adapted from @pyaf, Open Math Agents, statements/opg-jones-conjecture.lean\ndef HasCyclePacking {V : Type} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ c : Fin k → Σ v : V, G.Walk v v,\n    (∀ i, (c i).2.IsCycle) ∧\n    ∀ i j, i ≠ j → ∀ v, v ∈ (c i).2.support → v ∉ (c j).2.support\n\nnoncomputable def cyclePackingNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sSup {k | HasCyclePacking G k}\n\nnoncomputable def feedbackVertexNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sInf {k | ∃ X : Finset V, X.card = k ∧ (G.induce ((X : Set V)ᶜ)).IsAcyclic}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ G : SimpleGraph (Option (Fin n)),\n    (∀ i, G.Adj none (some i)) →\n    (∀ i j, G.Adj (some i) (some j) ↔ (SimpleGraph.cycleGraph n).Adj i j) →\n    cyclePackingNumber G = 1 ∧ feedbackVertexNumber G = 2\n",
+    "state": "preparing",
+    "target_digest": "a4f4a91bc32e30d6ce9bb928b4f75e444dd73fb7bbeb211d2ed05e4e43bc4194"
+  },
+  "target_id": "proposition"
+}
