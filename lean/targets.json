@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-162224-210C-EqualityInJonesBoundForWheelGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "a4f4a91bc32e30d6ce9bb928b4f75e444dd73fb7bbeb211d2ed05e4e43bc4194",
+      "source": {
+        "revision": "7962a53bdf7fc012b49235feb75e4801a3b1529c",
+        "path": "README.md",
+        "sha256": "052255b85fa50b400def205f0eafa3694d010d7c096fa0e3405fc638bb751e79",
+        "authors": [
+          "Ton Kloks",
+          "Chuan-Min Lee",
+          "Jiping Liu"
+        ],
+        "locator": "Open Problem Garden 638, Discussion, wheels",
+        "prior_credit": "The Garden credits the wheel example to Kloks, Lee and Liu. Bonamy and coauthors also identify wheels as equality cases. The packing and feedback conventions follow @pyaf in Open Math Agents."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every wheel $W$ formed by adjoining a hub to all vertices of a simple cycle of length $n\\ge 3$, the maximum number of pairwise vertex-disjoint cycles is $cp(W)=1$ and the minimum number of vertices whose deletion leaves a forest is $cc(W)=2$.",
+          "title": "Equality in Jones’ bound for wheel graphs",
+          "value": "The wheel family attains the proposed factor of two for arbitrarily large planar graphs."
+        },
+        "zh": {
+          "statement": "设轮图 $W$ 由一个长度为 $n\\ge 3$ 的简单圈加上一个与圈上每个顶点都相邻的中心点构成。则两两顶点不交的圈的最大个数 $cp(W)=1$，使剩余图成为森林所需删除的最少顶点数 $cc(W)=2$。",
+          "title": "Jones 猜想在轮图上的等号情形",
+          "value": "轮图给出顶点数可以任意大的平面图，在这些图上猜想中的二倍界恰好取等。"
+        }
+      }
+    }
+  }
 }
